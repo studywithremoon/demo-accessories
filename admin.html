@@ -97,7 +97,8 @@ async function sendLink(){
     const ok=await chk.json();
     if(ok!==true){$('#lm').textContent='الإيميل ده مش مربوط بإدارة المتجر.';return}
     $('#lm').textContent='بنبعت...';
-    const r=await fetch(SB+'/auth/v1/otp',{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({email:em,create_user:true,gotrue_meta_security:{}})});
+    const RED=location.origin+location.pathname;
+    const r=await fetch(SB+'/auth/v1/otp',{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({email:em,create_user:true,gotrue_meta_security:{},redirect_to:RED})});
     if(!r.ok){const t=await r.text();$('#lm').textContent='مش قادر أبعت الرابط: '+t.slice(0,120);return}
     $('#login').classList.add('hide');$('#sent').classList.remove('hide');
   }catch(e){$('#lm').textContent='مشكلة اتصال، جرب تاني'}
