@@ -207,7 +207,7 @@ function renderCart(){
  const ids=Object.keys(cart);
  if(!ids.length){$('#ditems').innerHTML='<div class="dempty">السلة فاضية 🛒<br>ضيف منتجات وارجع هنا</div>';$('#dfoot').style.display='none';return}
  $('#dfoot').style.display='block';
- $('#ditems').innerHTML=ids.map(id=>{const p=P.find(x=>x.id==id);return `<div class="ditem"><img src="${im(p.img)}" loading="lazy" decoding="async" alt="صورة منتج"><div class="di"><b>${p.n}</b><div class="p">${fmt(p.p)}</div></div><div class="qty"><button onclick="setQ(${id},1)">+</button><span>${cart[id]}</span><button onclick="setQ(${id},-1)">−</button></div></div>`}).join('');
+ $('#ditems').innerHTML=ids.map(id=>{const p=P.find(x=>x.id==id);return `<div class="ditem"><img src="${im(p.img)}" loading="lazy" decoding="async"><div class="di"><b>${p.n}</b><div class="p">${fmt(p.p)}</div></div><div class="qty"><button onclick="setQ(${id},1)">+</button><span>${cart[id]}</span><button onclick="setQ(${id},-1)">−</button></div></div>`}).join('');
  const t=totals();
  $('#d-sub').textContent=fmt(t.s);$('#d-tot').textContent=fmt(t.t);
 }
@@ -307,4 +307,50 @@ border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.22);color:inherit;
 })();
 </script>
 <div style="position:fixed;inset-inline-start:10px;bottom:10px;z-index:9999;background:rgba(15,15,15,.9);color:#fff;padding:6px 11px;border-radius:10px;font:600 12px/1 system-ui,Tahoma,sans-serif;pointer-events:none">نموذج توضيحي</div>
+
+<style id="minfont-mobile">@media (max-width:600px){
+  .cart i{font-size:14px;line-height:1.45}
+  .hero .tag{font-size:14px;line-height:1.45}
+  .hero p{font-size:14px;line-height:1.45}
+  .cats span{font-size:14px;line-height:1.45}
+  .sec span{font-size:14px;line-height:1.45}
+  .flash .mut{font-size:14px;line-height:1.45}
+  .flash .timer i{font-size:14px;line-height:1.45}
+  .off-tag{font-size:14px;line-height:1.45}
+  .fav{font-size:14px;line-height:1.45}
+  .prod .cat{font-size:14px;line-height:1.45}
+  .prod b{font-size:14px;line-height:1.45}
+  .rate{font-size:14px;line-height:1.45}
+  .prod .pr s{font-size:14px;line-height:1.45}
+  .prod button.add{font-size:14px;line-height:1.45}
+  .empty{font-size:14px;line-height:1.45}
+  .banner p{font-size:14px;line-height:1.45}
+  .req p{font-size:14px;line-height:1.45}
+  .req textarea{font-size:14px;line-height:1.45}
+  .req button{font-size:14px;line-height:1.45}
+  .trust div{font-size:14px;line-height:1.45}
+  .foot{font-size:14px;line-height:1.45}
+  .ditem b{font-size:14px;line-height:1.45}
+  .ditem .p{font-size:14px;line-height:1.45}
+  .qty span{font-size:14px;line-height:1.45}
+  .dempty{font-size:14px;line-height:1.45}
+  .drow{font-size:14px;line-height:1.45}
+  .form label{font-size:14px;line-height:1.45}
+  .form input,.form textarea{font-size:14px;line-height:1.45}
+  .note{font-size:14px;line-height:1.45}
+  .toast{font-size:14px;line-height:1.45}
+  .brand{font-size:14px;line-height:1.45}
+  #rvw .sub{font-size:14px;line-height:1.45}
+  #rvw .hint{font-size:14px;line-height:1.45}
+  #rvList .biz{font-size:14px;line-height:1.45}
+  #rvList .tx{font-size:14px;line-height:1.45}
+  #rvList .str{font-size:14px;line-height:1.45}
+}
+</style>
+<style id="touch-mobile">@media (max-width:600px){
+button,.btn,.chip,.add,.st,.fav,.go,.dmb,input[type=search],input[type=submit],select{min-height:44px}
+button,.st,.fav,.add,.chip{min-width:44px}
+a.logo{min-height:44px;display:inline-flex;align-items:center}
+}
+</style>
 </body></html>
