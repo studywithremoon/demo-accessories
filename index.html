@@ -231,11 +231,11 @@ function sendReq(){
  toast('بيفتح واتساب لطلبك ✅');$('#req-t').value='';
 }
 // countdown
-const SB='https://wspcdmreegxsmnjpjjbs.supabase.co',SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndzcGNkbXJlZWd4c21uanBqamJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MjA4MDIsImV4cCI6MjExMTM5NjgwMn0.I-8b0yJdH84CFDPXkuV4WWXy1XWqZZCUd5479obTcjo';
+const SB='https://jwxgewsmiltfhysbtpvn.supabase.co',SK='sb_publishable_VvYkTE4e2-zXEDTmPqI8GA_aUSysAxz';
 function applyRows(rows){P.length=0;rows.forEach(r=>P.push({id:r.id,n:r.name,c:r.cat,p:r.price,o:r.old_price||r.price,img:r.img}));CATS=['الكل'].concat([...new Set(P.map(x=>x.c))]);if(!CATS.includes(cat))cat='الكل';render()}
 CATS=['الكل'].concat([...new Set(P.map(x=>x.c))]);
 render();
-fetch(SB+'/rest/v1/lm_products?select=*&active=eq.true&order=sort,id',{headers:{apikey:SK,Authorization:'Bearer '+SK}}).then(r=>r.ok?r.json():Promise.reject()).then(rows=>{if(rows&&rows.length)applyRows(rows)}).catch(()=>{});
+fetch(SB+'/rest/v1/dm_products?select=*&active=eq.true&order=sort,id',{headers:{apikey:SK,Authorization:'Bearer '+SK}}).then(r=>r.ok?r.json():Promise.reject()).then(rows=>{if(rows&&rows.length)applyRows(rows)}).catch(()=>{});
 </script>
 
 <script src="https://studywithremoon.github.io/demo-badge.js" defer></script><div class="rs-credit" dir="rtl" style="max-width:760px;margin:22px auto 26px;padding:14px 18px 0;border-top:1px solid rgba(128,128,128,.3);font-size:13.5px;line-height:1.9;text-align:center;color:inherit;opacity:.9;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif">إعداد ✨ <b dir="ltr">Remoon Esam</b> ✨</div><div class="rs-more" dir="rtl" style="max-width:760px;margin:-14px auto 26px;text-align:center;font-size:13.5px"><a href="https://studywithremoon.github.io/sites/" style="color:inherit;text-decoration:underline">شوف كل المواقع</a></div><style>
