@@ -207,7 +207,7 @@ function renderCart(){
  const ids=Object.keys(cart);
  if(!ids.length){$('#ditems').innerHTML='<div class="dempty">السلة فاضية 🛒<br>ضيف منتجات وارجع هنا</div>';$('#dfoot').style.display='none';return}
  $('#dfoot').style.display='block';
- $('#ditems').innerHTML=ids.map(id=>{const p=P.find(x=>x.id==id);return `<div class="ditem"><img src="${im(p.img)}" loading="lazy" decoding="async"><div class="di"><b>${p.n}</b><div class="p">${fmt(p.p)}</div></div><div class="qty"><button onclick="setQ(${id},1)">+</button><span>${cart[id]}</span><button onclick="setQ(${id},-1)">−</button></div></div>`}).join('');
+ $('#ditems').innerHTML=ids.map(id=>{const p=P.find(x=>x.id==id);return `<div class="ditem"><img src="${im(p.img)}" loading="lazy" decoding="async" alt="صورة منتج"><div class="di"><b>${p.n}</b><div class="p">${fmt(p.p)}</div></div><div class="qty"><button onclick="setQ(${id},1)">+</button><span>${cart[id]}</span><button onclick="setQ(${id},-1)">−</button></div></div>`}).join('');
  const t=totals();
  $('#d-sub').textContent=fmt(t.s);$('#d-tot').textContent=fmt(t.t);
 }
