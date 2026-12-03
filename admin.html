@@ -95,6 +95,7 @@ async function sendLink(){
   const em=$('#em').value.trim(); if(!em){$('#lm').textContent='اكتب الإيميل الأول';return}
   $('#lm').textContent='بنراجع الإيميل...';
   try{
+    try{localStorage.setItem('auth_next',location.pathname)}catch(e){}
     const chk=await fetch(SB+'/rest/v1/rpc/lm_can_request',{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({p_email:em})});
     const ok=await chk.json();
     if(ok!==true){$('#lm').textContent='الإيميل ده مش مربوط بإدارة المتجر.';return}
